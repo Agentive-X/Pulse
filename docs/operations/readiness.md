@@ -2,7 +2,14 @@
 
 ## Current status
 
-No application runtime, deployment, or operational controls are present in this starter repository; production readiness is not established.
+The repository includes a local-only synthetic-data demonstrator. Production readiness is not established; no warehouse, identity provider, persistence, alerting, scheduler, or deployment is configured.
+
+## Local MVP
+
+- Start the API bound to loopback on port 8001 and the Vite UI on port 5174.
+- The UI proxies `/api` to the local API; no public service or external provider is contacted.
+- The API has health, dataset-summary, and bounded analysis endpoints. Unsupported questions fail explicitly.
+- SQL shown in the UI is illustrative and never executed. Do not treat demo values as business or customer data.
 
 ## Before any production launch
 
