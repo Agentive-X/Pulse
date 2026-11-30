@@ -8,6 +8,13 @@ This working product brief is based on the public product page reviewed on 2026-
 
 Analytics assistant that answers natural-language business questions with visible queries, dashboards, metric explanations, anomaly alerts, and scheduled reports.
 
+## Phase 1 implementation
+
+The first local MVP uses a deterministic synthetic monthly-sales dataset with 36 product-month records. It supports total gross revenue, monthly gross revenue, highest-revenue product, aggregate return rate, and the latest month-over-month revenue comparison. A fixed rule matcher accepts only these question types; unsupported and causal questions are rejected rather than guessed.
+
+Results are computed in process from synthetic records. The SQL text is an illustrative preview only and is never executed. No warehouse, customer data, model, scheduler, alert destination, authentication, or persistence is connected.
+Metric formulas, the sample schema, and data-quality checks are documented in the [Phase 1 data contract](../architecture/data-contract.md).
+
 ## Primary workflows
 
 - Connect an approved data source with read-only credentials and map the schema.
@@ -19,6 +26,9 @@ Analytics assistant that answers natural-language business questions with visibl
 - Read-only database identities; no generated query may bypass database authorization.
 - Show query and assumptions; enforce statement allowlists/validation, row/byte/time limits, and cost controls.
 - Flag small samples, missing data, and quality issues.
+- Phase 1 has no database connector or SQL execution; its fixed query previews must remain labeled unexecuted.
+- Label all demo values synthetic; do not imply that sample metrics are customer results or production analytics.
+- Describe metric definitions and denominators; do not claim a metric change was caused by a particular event.
 
 ## Acceptance conditions
 

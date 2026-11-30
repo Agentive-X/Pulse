@@ -20,6 +20,8 @@ This baseline is a set of required design goals, not evidence that controls are 
 
 Cross-tenant disclosure, SQL injection or expensive queries, incorrect metric definitions, and unsupported causal explanations. Validate queries and label correlation vs causation.
 
+The current local demo accepts no database credentials or uploaded data and never executes its displayed SQL. Fixed question rules and synthetic values reduce exposure but do not validate production connector, authorization, query-cost, or tenant-isolation controls.
+
 ## Compliance boundary
 
 Assess legal obligations from actual data, customer relationship, compensation, workflow, and jurisdiction. Do not rely on product disclaimers alone. No HIPAA, GLBA/FTC Safeguards, securities, tax, legal-practice, or other compliance claim is made by this document.
