@@ -120,3 +120,21 @@ export function getChangeBreakdown(metric: Metric, fromMonth: string, toMonth: s
 export function getAnomalies(metric: Metric): Promise<AnomalyReport> {
   return requestJson<AnomalyReport>(`/api/anomalies?metric=${encodeURIComponent(metric)}`);
 }
+
+export type QueryResult = {
+  executed_sql: string;
+  table_schema: { name: string; type: string }[];
+  columns: string[];
+  rows: (string | number | boolean | null)[][];
+  row_count: number;
+  truncated: boolean;
+  elapsed_ms: number;
+  limitations: string[];
+};
+
+export function runCsvQuery(csvText: string, sql: string): Promise<QueryResult> {
+  return requestJson<QueryResult>("/api/query", {
+    method: "POST",
+    body: JSON.stringify({ csv_text: csvText, sql }),
+  });
+}
