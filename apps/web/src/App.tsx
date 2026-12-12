@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { analyzeQuestion, getDataset, type AnalysisResponse, type DatasetOverview } from "./api";
 import { ChangeInsightsPanel } from "./ChangeInsightsPanel";
+import { CsvQueryPanel } from "./CsvQueryPanel";
 import { Chart } from "./Chart";
 
 const EXAMPLES = [
@@ -195,6 +196,7 @@ export function App() {
         <span>Do not treat demo values as business or customer results.</span>
       </footer>
       <ChangeInsightsPanel />
+      <CsvQueryPanel />
     </main>
   );
 }
