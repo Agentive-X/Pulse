@@ -87,3 +87,36 @@ export function analyzeQuestion(question: string): Promise<AnalysisResponse> {
     body: JSON.stringify({ question }),
   });
 }
+
+export type Metric = "revenue" | "units" | "orders" | "returned_orders";
+
+export type ChangeBreakdown = {
+  metric_label: string;
+  from_total: number;
+  to_total: number;
+  change: number;
+  change_percent: number | null;
+  contributions: { product: string; from_value: number; to_value: number; change: number; share_of_change_percent: number | null }[];
+  summary: string;
+  query_preview: string;
+  limitations: string[];
+};
+
+export type AnomalyReport = {
+  metric_label: string;
+  method: string;
+  threshold: number;
+  anomalies: { product: string; month: string; value: number; series_median: number; robust_z: number; direction: "above" | "below" }[];
+  limitations: string[];
+};
+
+export function getChangeBreakdown(metric: Metric, fromMonth: string, toMonth: string): Promise<ChangeBreakdown> {
+  return requestJson<ChangeBreakdown>("/api/change-breakdown", {
+    method: "POST",
+    body: JSON.stringify({ metric, from_month: fromMonth, to_month: toMonth }),
+  });
+}
+
+export function getAnomalies(metric: Metric): Promise<AnomalyReport> {
+  return requestJson<AnomalyReport>(`/api/anomalies?metric=${encodeURIComponent(metric)}`);
+}

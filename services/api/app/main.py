@@ -7,11 +7,20 @@ from .analysis import (
     analyze_question,
     dataset_overview,
 )
+from .drivers import (
+    AnomalyReport,
+    ChangeBreakdown,
+    ChangeBreakdownRequest,
+    Metric,
+    UnknownMonthError,
+    change_breakdown,
+    find_anomalies,
+)
 from .schemas import AnalysisRequest, AnalysisResponse, DatasetOverview
 
 app = FastAPI(
     title="Pulse Synthetic Analytics API",
-    version="0.1.0",
+    version="0.2.0",
     description="Local-only analytics over a deterministic synthetic dataset.",
 )
 
@@ -39,3 +48,16 @@ def analyze(request: AnalysisRequest) -> AnalysisResponse:
                 "limitations": LIMITATIONS,
             },
         ) from error
+
+
+@app.post("/api/change-breakdown", response_model=ChangeBreakdown)
+def create_change_breakdown(request: ChangeBreakdownRequest) -> ChangeBreakdown:
+    try:
+        return change_breakdown(request)
+    except UnknownMonthError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.get("/api/anomalies", response_model=AnomalyReport)
+def get_anomalies(metric: Metric = "revenue") -> AnomalyReport:
+    return find_anomalies(metric)

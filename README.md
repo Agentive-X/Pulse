@@ -12,7 +12,8 @@ This repository currently provides a local-only demonstrator using a determinist
 
 - No real warehouse, connector, uploaded dataset, or customer data.
 - No database connection, SQL engine, or query execution. SQL text is illustrative only.
-- No AI/model provider, alerts, scheduled reports, authentication, or persistence.
+- Change breakdowns between two months (product contributions, not causes) and anomaly flags (robust z-score) are available; see [docs/HANDOFF.md](docs/HANDOFF.md).
+- No AI/model provider, alert delivery, scheduled reports, authentication, or persistence.
 - Unsupported questions are rejected; the demo does not infer causes or forecasts.
 
 ## Project structure

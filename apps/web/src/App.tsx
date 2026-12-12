@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { analyzeQuestion, getDataset, type AnalysisResponse, type DatasetOverview } from "./api";
+import { ChangeInsightsPanel } from "./ChangeInsightsPanel";
 import { Chart } from "./Chart";
 
 const EXAMPLES = [
@@ -193,6 +194,7 @@ export function App() {
         <span>Pulse Phase 1 · Local synthetic-data demonstrator</span>
         <span>Do not treat demo values as business or customer results.</span>
       </footer>
+      <ChangeInsightsPanel />
     </main>
   );
 }
