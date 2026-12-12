@@ -86,7 +86,7 @@ def _classify_question(question: str) -> str:
         "predictions",
     }:
         raise UnsupportedQuestionError(
-            "This demo does not support causal, forecasting, or anomaly analysis."
+            "This demo does not support causal or forecasting questions. Use the anomaly check for unusual months and the change breakdown for what changed."
         )
     if words & {"fall", "falls", "fell", "drop", "drops", "dropped", "decline", "declined"}:
         raise UnsupportedQuestionError(

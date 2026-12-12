@@ -38,6 +38,10 @@ Metric formulas, the sample schema, and data-quality checks are documented in th
 - Failures, incomplete data, and escalation are visible; retries do not duplicate irreversible work.
 - Domain evaluation uses reviewed synthetic cases and named acceptance thresholds.
 
+## Implementation update (2026-12-12)
+
+The local demo adds a change breakdown (`POST /api/change-breakdown`) that splits a metric's change between two months by product, and anomaly flags (`GET /api/anomalies`) using a robust z-score per product series. Both state their method and that they do not establish causes. See [HANDOFF](../HANDOFF.md).
+
 ## Open product decisions
 
 - Select initial warehouses/connectors and define identity propagation and read-only grants.

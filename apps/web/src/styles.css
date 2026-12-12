@@ -92,3 +92,9 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 28px
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+.insights-panel { margin-top: 32px; }
+.insight-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 12px 0; }
+.insight-field { display: grid; gap: 4px; font-size: 0.9rem; }
+.insight-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+.insight-table th, .insight-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgb(127 127 127 / 30%); }
+.insight-method { font-size: 0.85rem; opacity: 0.8; }
